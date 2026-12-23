@@ -10,7 +10,7 @@ description: |
   (implement P0/P1/P2/P3 in parallel). Covers badge addition, release creation,
   README hook rewrites, Requirements/Limitations sections, and cost table correctness.
 author: wan-huiyan
-version: 1.0.0
+version: 1.1.0
 date: 2026-04-03
 ---
 
@@ -47,7 +47,7 @@ files (READMEs created by publish-skill but never pulled) are included in tracke
 Launch 4 agents simultaneously. Each fetches all READMEs independently via:
 
 ```bash
-/usr/local/bin/gh api repos/{username}/{skill}/contents/README.md --jq '.content' | base64 -d
+gh api repos/{username}/{skill}/contents/README.md --jq '.content' | base64 -d
 ```
 
 **Reviewer personas for Documentation mode:**
@@ -112,7 +112,7 @@ Add eval badge if `eval-suite.json` exists:
 
 After adding badges, create GitHub releases for skills that lack them (badge shows blank without a release):
 ```bash
-/usr/local/bin/gh release create v{X.Y.Z} --repo {username}/{skill} --title "v{X.Y.Z}" --notes "Initial release"
+gh release create v{X.Y.Z} --repo {username}/{skill} --title "v{X.Y.Z}" --notes "Initial release"
 ```
 
 Get version from: SKILL.md frontmatter → plugin.json → marketplace.json (in that order).
@@ -139,7 +139,8 @@ Standard sections every skill README should have:
 
 - [ ] Badge row (release, Claude Code, license, last-commit)
 - [ ] Problem-first hook (pain → solution)
-- [ ] Install command (`git clone https://github.com/{username}/{skill} ~/.claude/skills/{skill}`)
+- [ ] Install lines that work: check them with publish-skill's `check_repo.py`. A `git clone` straight
+      into `~/.claude/skills/{skill}` installs nothing when SKILL.md is under `plugins/`
 - [ ] Quick Start with realistic example
 - [ ] Requirements section (Claude Code version + any deps)
 - [ ] Limitations section (what it can't do / when not to use)
@@ -150,11 +151,11 @@ Standard sections every skill README should have:
 
 - **skill-sync init bug (fixed in v1.1.0):** Earlier versions only scanned local dirs, missing
   GitHub-only files. Always run init before auditing so tracked_files is accurate.
-- **gh CLI path:** Use `/usr/local/bin/gh` explicitly in all agent prompts on macOS — `gh` may
-  not be on PATH in subagent environments.
+- **gh CLI path:** find it with `command -v gh` and put that path in agent prompts if a subagent
+  cannot find `gh`.
 - **Deprecated skills:** Add a prominent banner and archive the repo:
   ```bash
-  /usr/local/bin/gh repo edit {username}/{skill} --archived
+  gh repo edit {username}/{skill} --archived
   ```
 - **Cost table verification:** Always check Cloud Run costs independently. A 20x inflation
   error was found in one portfolio (README said $7.50, actual was $0.35).

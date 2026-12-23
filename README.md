@@ -1,5 +1,13 @@
 # skill-portfolio-audit
 
+> **This repo is retired.** Use [publish-skill](https://github.com/wan-huiyan/publish-skill) 2.7.0 or later. Its check compares the published release with each repo's manifest and version history, and runs every README install line. Install in Claude Code:
+>
+> ```
+> /plugin marketplace add wan-huiyan/publish-skill
+> /plugin install publish-skill@wan-huiyan-publish-skill
+> ```
+
+
 [![GitHub release](https://img.shields.io/github/v/release/wan-huiyan/skill-portfolio-audit)](https://github.com/wan-huiyan/skill-portfolio-audit/releases) [![Claude Code](https://img.shields.io/badge/Claude_Code-skill-orange)](https://claude.com/claude-code) [![license](https://img.shields.io/github/license/wan-huiyan/skill-portfolio-audit)](LICENSE) [![last commit](https://img.shields.io/github/last-commit/wan-huiyan/skill-portfolio-audit)](https://github.com/wan-huiyan/skill-portfolio-audit/commits)
 
 Maintaining 10–20 Claude Code skills accumulates drift — inconsistent badges, broken links, stale cost tables. This skill orchestrates a 4-reviewer adversarial panel, validates findings with plan-review-integrator, and implements all fixes in parallel.
@@ -15,7 +23,8 @@ claude plugin install skill-portfolio-audit@wan-huiyan-skill-portfolio-audit
 
 **Claude Code (git clone):**
 ```bash
-git clone https://github.com/wan-huiyan/skill-portfolio-audit.git ~/.claude/skills/skill-portfolio-audit
+git clone --depth 1 https://github.com/wan-huiyan/skill-portfolio-audit.git /tmp/skill-portfolio-audit
+mkdir -p ~/.claude/skills && cp -R /tmp/skill-portfolio-audit/plugins/skill-portfolio-audit ~/.claude/skills/skill-portfolio-audit
 ```
 
 **Cursor** (2.4+):
@@ -62,12 +71,12 @@ Claude will refresh the skill-sync registry, launch 4 parallel reviewers across 
 - P2 (this month): Requirements/Limitations template rollout
 - P3 (ongoing): "Why a skill?" sections, citation trimming
 
-See [SKILL.md](SKILL.md) for full implementation details including cross-checks, override patterns, and the standard badge row template.
+See [SKILL.md](plugins/skill-portfolio-audit/SKILL.md) for full implementation details including cross-checks, override patterns, and the standard badge row template.
 
 ## Requirements
 
 - Claude Code v1.x+
-- `/usr/local/bin/gh` CLI (GitHub CLI) authenticated with your account
+- `gh` (GitHub CLI), signed in to your account
 - All skill repos must be accessible on GitHub (authored or public)
 - Companion skills: agent-review-panel, plan-review-integrator, skill-sync
 
@@ -89,4 +98,5 @@ See [SKILL.md](SKILL.md) for full implementation details including cross-checks,
 
 | Version | Date | Notes |
 |---|---|---|
+| v1.1.0 | 2026-12-23 | Retired in favour of publish-skill. Fixed the `git clone` install line, the SKILL.md link and the hard-coded `gh` path; added the MIT licence file. |
 | v1.0.0 | 2026-04-03 | Initial release: full portfolio audit pipeline with 4-reviewer panel, plan-review-integrator validation, and parallel implementation |
